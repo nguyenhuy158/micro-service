@@ -1,21 +1,3 @@
-from uuid import UUID
+from app.presentation.schemas.payment import PaymentRequest, PaymentResponse
 
-from pydantic import BaseModel, Field
-
-from shared.enums.status import PaymentStatus
-
-
-class PaymentRequest(BaseModel):
-    order_id: UUID
-    amount: float = Field(gt=0)
-
-
-class PaymentResponse(BaseModel):
-    id: UUID
-    order_id: UUID
-    amount: float
-    status: PaymentStatus
-    transaction_id: str | None = None
-
-    class Config:
-        from_attributes = True
+__all__ = ["PaymentRequest", "PaymentResponse"]
